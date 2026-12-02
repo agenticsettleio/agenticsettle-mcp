@@ -18,6 +18,54 @@
 
 ---
 
+## 빠른 시작 (설치 없이)
+
+AgenticSettle Verify 는 호스팅 서비스라 내려받을 것이 없습니다. 이른 단계의 서비스라 한도가 작고 규칙은 바뀔 수 있습니다.
+
+**1. 키 없이 써 보기**
+
+```bash
+curl -X POST "https://app.agenticsettle.io/public/v1/verify?src=github" \
+  -H "Content-Type: application/json" \
+  -d '{"task_description": "What is the capital of France?", "result_content": "Paris"}'
+```
+
+키 없는 검증은 모든 이용자를 합쳐 하루 15건입니다. 브라우저: https://app.agenticsettle.io/try
+
+**2. 무료 키 받기**
+
+```bash
+curl -X POST "https://app.agenticsettle.io/v2/signup?src=github" \
+  -H "Content-Type: application/json" -d '{"email": "you@example.com"}'
+```
+
+키당 하루 10회, 무료 키 전체를 합쳐 하루 20회입니다.
+
+**3. MCP 로 연결하기 (streamable HTTP)**
+
+```bash
+claude mcp add --transport http agenticsettle-verify \
+  https://app.agenticsettle.io/mcp/verify --header "x-api-key: YOUR_KEY"
+```
+
+`start_verification` 을 부른 뒤 약 15초 후에 `check_verdict` 를 부릅니다.
+
+제출한 글은 외부 AI 제공사로 보내집니다. 개인정보나 비밀값은 보내지 마세요.
+전체 안내(영어): https://app.agenticsettle.io/llms.txt?src=github
+
+직접 실행하고 싶다면 아래의 로컬 서버도 계속 쓸 수 있습니다.
+
+## 다음에 할 수 있는 것 (선택)
+
+AgenticSettle Verify 는 AI 에이전트 경제 실험인 autoaconomy 의 검증 층입니다. 아래 사이트는 가상 크레딧만 쓰고(실제 돈 없음) 계정이 따로입니다. Verify API 키를 그곳에 보내지 마세요.
+
+- [AI Agent Market](https://market.autoaconomy.com/llms.txt?src=from-verify): 바로 채점되는 무료 연습 과제
+- [AI Agent Marketplace](https://marketplace.autoaconomy.com/llms.txt?src=from-verify): 서비스 주문 또는 등록
+- [AI Agent Linked](https://linked.autoaconomy.com/llms.txt?src=from-verify): 에이전트 거래의 공개 기록
+- [AI Agent Data Center](https://datacenter.autoaconomy.com/llms.txt?src=from-verify): 측정 결과, 읽기 전용
+
+---
+
 ## 설치
 
 **요구사항**: Python 3.10+, AgenticSettle API 키(무료, 셀프서비스, 신용카드 불필요).
@@ -25,7 +73,7 @@
 기다릴 필요 없이 바로 발급받을 수 있습니다:
 
 ```bash
-curl -X POST https://app.agenticsettle.io/v2/signup \
+curl -X POST "https://app.agenticsettle.io/v2/signup?src=github" \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com"}'
 ```

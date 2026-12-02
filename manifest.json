@@ -36,7 +36,7 @@
     "api_key": {
       "type": "string",
       "title": "AgenticSettle API Key",
-      "description": "Free, instant, self-service — an email address is required, no credit card. Get one: curl -sX POST https://app.agenticsettle.io/v2/signup -H \"Content-Type: application/json\" -d '{\"email\":\"you@example.com\"}'",
+      "description": "Free, instant, self-service — an email address is required, no credit card. Get one: curl -sX POST \"https://app.agenticsettle.io/v2/signup?src=github\" -H \"Content-Type: application/json\" -d '{\"email\":\"you@example.com\"}'",
       "sensitive": true,
       "required": true
     },
