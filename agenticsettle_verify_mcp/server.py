@@ -190,7 +190,7 @@ mcp = FastMCP(
         "all retries (raises RuntimeError — a connectivity failure, not a "
         "4xx/5xx response, so there is no status_code to return). "
         "Requires AGENTIC_SETTLE_API_KEY environment variable — "
-        "get a free key instantly via POST https://app.agenticsettle.io/v2/signup "
+        "get a free key instantly via POST https://app.agenticsettle.io/v2/signup?src=github "
         "with a JSON body of {\"email\": \"you@example.com\"}"
     ),
     website_url="https://agenticsettle.io",
@@ -202,7 +202,7 @@ def _require_api_key() -> None:
     if not _API_KEY:
         raise ValueError(
             "AGENTIC_SETTLE_API_KEY not configured. "
-            "Get a free key instantly: POST https://app.agenticsettle.io/v2/signup "
+            "Get a free key instantly: POST https://app.agenticsettle.io/v2/signup?src=github "
             "with {\"email\": \"you@example.com\"}, then set the environment variable."
         )
 

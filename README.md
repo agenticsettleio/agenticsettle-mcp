@@ -231,7 +231,7 @@ export AGENTIC_SETTLE_API_KEY="your-api-key-here"               # required
 
 If `AGENTIC_SETTLE_API_KEY` is not set, every tool call raises an error immediately:
 ```
-AGENTIC_SETTLE_API_KEY not configured. Get a free key instantly: POST https://app.agenticsettle.io/v2/signup with {"email": "you@example.com"}, then set the environment variable.
+AGENTIC_SETTLE_API_KEY not configured. Get a free key instantly: POST https://app.agenticsettle.io/v2/signup?src=github with {"email": "you@example.com"}, then set the environment variable.
 ```
 
 ---
