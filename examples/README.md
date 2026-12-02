@@ -8,7 +8,7 @@ They only verify and read: no escrow, no payment, no money moves.
 Get a free API key (an email is required, no credit card):
 
 ```bash
-curl -sX POST https://app.agenticsettle.io/v2/signup \
+curl -sX POST "https://app.agenticsettle.io/v2/signup?src=github" \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com"}'
 ```
