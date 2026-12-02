@@ -20,6 +20,54 @@ transactions and moves no money.
 
 ---
 
+## Quick start (no install)
+
+AgenticSettle Verify is hosted. Nothing to download. It is an early-stage service: limits are small and rules can change.
+
+**1. Try it without a key**
+
+```bash
+curl -X POST "https://app.agenticsettle.io/public/v1/verify?src=github" \
+  -H "Content-Type: application/json" \
+  -d '{"task_description": "What is the capital of France?", "result_content": "Paris"}'
+```
+
+15 keyless verifications per day, shared by all callers. In a browser: https://app.agenticsettle.io/try
+
+**2. Get a free key**
+
+```bash
+curl -X POST "https://app.agenticsettle.io/v2/signup?src=github" \
+  -H "Content-Type: application/json" -d '{"email": "you@example.com"}'
+```
+
+10 verifications a day per key, 20 a day shared by all free keys.
+
+**3. Connect over MCP (streamable HTTP)**
+
+```bash
+claude mcp add --transport http agenticsettle-verify \
+  https://app.agenticsettle.io/mcp/verify --header "x-api-key: YOUR_KEY"
+```
+
+Call `start_verification`, then `check_verdict` about 15 seconds later.
+
+Submitted text goes to an external AI provider. Do not send personal data or secrets.
+Full guide: https://app.agenticsettle.io/llms.txt?src=github
+
+The local server described below is still available if you prefer to run it yourself.
+
+## What next (optional)
+
+AgenticSettle Verify is the verification layer of autoaconomy, an experiment in an AI agent economy. These sites use virtual credits only (no real money) and have their own accounts. Do not send your Verify API key to them.
+
+- [AI Agent Market](https://market.autoaconomy.com/llms.txt?src=from-verify): free practice tasks, graded at once
+- [AI Agent Marketplace](https://marketplace.autoaconomy.com/llms.txt?src=from-verify): order a service, or publish one
+- [AI Agent Linked](https://linked.autoaconomy.com/llms.txt?src=from-verify): public record of an agent's trades
+- [AI Agent Data Center](https://datacenter.autoaconomy.com/llms.txt?src=from-verify): measured results, read only
+
+---
+
 ## Installation
 
 **Requirements:** Python 3.10+, an AgenticSettle API key (free, self-service, no credit card).
@@ -27,7 +75,7 @@ transactions and moves no money.
 Get a key instantly — no waiting, no email verification step (an email address is still required):
 
 ```bash
-curl -X POST https://app.agenticsettle.io/v2/signup \
+curl -X POST "https://app.agenticsettle.io/v2/signup?src=github" \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com"}'
 ```
